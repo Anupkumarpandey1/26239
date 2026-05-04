@@ -2,15 +2,23 @@
 
 Backend microservices for the placement assessment.
 
+## Deployed Link
+**Live URL:** https://two6239.onrender.com/
+
+### Endpoints
+- `GET /` — Health check
+- `GET /vehicle-scheduler` — Returns optimized vehicle maintenance schedule
+- `GET /priority-inbox` — Returns top 10 priority notifications
+
 ## Folder Structure
 ```
-├── logging_middleware/     # Reusable logging middleware
-├── vehicle_maintence_scheduler/  # Knapsack-based vehicle scheduling
-├── notification_app_be/    # Priority inbox notification filtering
-├── notification_system_design.md  # System design responses (Stages 1-6)
-├── token.js                # Auth token helper
-├── server.js               # Express server (combines all services)
-└── .env                    # Environment variables (not committed)
+├── logging_middleware/          # Reusable logging middleware
+├── vehicle_maintence_scheduler/ # Knapsack-based vehicle scheduling
+├── notification_app_be/         # Priority inbox notification filtering
+├── notification_system_design.md # System design responses (Stages 1-6)
+├── token.js                     # Auth token helper
+├── server.js                    # Express server (combines all services)
+└── .env                         # Environment variables (not committed)
 ```
 
 ## Setup
@@ -46,7 +54,7 @@ Then open in browser or Postman:
 - `http://localhost:3000/priority-inbox` — Returns top 10 priority notifications
 
 ## Deployment
-Deploy on Render as a **Web Service**:
+Deployed on Render as a **Web Service**:
 - **Build Command:** `npm install`
 - **Start Command:** `node server.js`
-- Add your `.env` variables under **Environment Variables** in Render settings.
+- Environment variables configured in Render settings.

@@ -121,5 +121,24 @@ function email_worker(task) {
 
 # Stage 6
 
-To efficiently maintain the top 10 notifications as new ones keep coming in, a Min-Heap (Priority Queue) data structure is used. 
-The heap maintains a size of exactly 10. When a new notification arrives, it is compared with the minimum priority element in the heap. If its priority is higher, the root is popped and the new notification is inserted. This takes O(log K) time instead of resorting the whole list every time.
+## Approach
+The priority inbox algorithm fetches all unread notifications from the API and sorts them based on two factors:
+1. **Weight (Type Priority):** Placement = 3, Result = 2, Event = 1. Higher weight means higher importance.
+2. **Recency (Timestamp):** If two notifications have the same type, the more recent one appears first.
+
+After sorting, we simply take the top 10 items using `.slice(0, 10)`.
+
+**Code:** The implementation is in `notification_app_be/priority_inbox.js`.
+
+## Maintaining Top 10 as New Notifications Stream In
+To efficiently maintain the top 10 list when new notifications keep arriving without re-sorting the entire list every time, a **Min-Heap (Priority Queue)** of size K=10 is used.
+
+**How it works:**
+1. Build an initial Min-Heap with the first 10 notifications.
+2. The root of the heap always holds the notification with the *lowest* priority among the top 10.
+3. When a new notification arrives, compare its priority with the root.
+   - If the new notification has higher priority, pop the root and insert the new one.
+   - If not, discard it.
+4. This gives us **O(log K)** time per insertion instead of **O(N log N)** for re-sorting the entire list.
+
+This approach is optimal for streaming data because we never need to store or sort the full notification list — only the current top 10 are kept in memory.
