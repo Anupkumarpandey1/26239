@@ -1,5 +1,5 @@
 require('dotenv').config();
-const gettoken = require('./token');
+const gettoken = require('../token');
 
 async function Log(stack, level, package, message) {
     try {
