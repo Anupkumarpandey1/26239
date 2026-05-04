@@ -1,6 +1,7 @@
 require('dotenv').config();
 const Log = require('../logging_middleware/logger')
 const gettoken = require('../token');
+
 async function run() {
     Log('backend', 'info', 'service', 'fetching priority inbox notifications')
 
@@ -14,7 +15,7 @@ async function run() {
     
     if (!res.ok) {
         Log('backend', 'error', 'priority_inbox', `Error fetching notifications: ${JSON.stringify(data)}`);
-        return;
+        return { error: 'Failed to fetch notifications' };
     }
 
     let arr = data.notifications
@@ -41,7 +42,11 @@ async function run() {
     let top = arr.slice(0, 10)
     
     Log('backend', 'info', 'service', 'priority inbox sorted')
-    console.log(JSON.stringify(top, null, 2))
+    return top;
 }
 
-run()
+if (require.main === module) {
+    run().then(r => console.log(JSON.stringify(r, null, 2)));
+}
+
+module.exports = run;

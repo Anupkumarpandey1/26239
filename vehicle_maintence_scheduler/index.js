@@ -14,7 +14,7 @@ async function run() {
     let data1 = await res1.json()
     if (!res1.ok) {
         Log('backend', 'error', 'vehicle_scheduling', `Error fetching depots: ${JSON.stringify(data1)}`);
-        return;
+        return { error: 'Failed to fetch depots' };
     }
     let depots = data1.depots
 
@@ -22,7 +22,7 @@ async function run() {
     let data2 = await res2.json()
     if (!res2.ok) {
         Log('backend', 'error', 'vehicle_scheduling', `Error fetching vehicles: ${JSON.stringify(data2)}`);
-        return;
+        return { error: 'Failed to fetch vehicles' };
     }
     let vehicles = data2.vehicles
 
@@ -84,11 +84,11 @@ async function run() {
     }
 
     Log('backend', 'info', 'service', 'finished scheduling')
-    console.log("we are here ");
-    console.log(JSON.stringify(result, null, 2))
-    for(let i = 0; i< result.length; i++){
-        console.log(result[i]);
-    }
+    return result;
 }
 
-run()
+if (require.main === module) {
+    run().then(r => console.log(JSON.stringify(r, null, 2)));
+}
+
+module.exports = run;
